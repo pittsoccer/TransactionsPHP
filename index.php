@@ -15,13 +15,14 @@ include_once 'db_connect.php';
         
         echo "ready to go!<br><br>";
         // transfer money (rollback)
-        if (transfer(1, 5, 100, $conn)) {
+        if (transfer(2, 1, 100, $conn)) {
             mysqli_commit($conn);
             echo "<br>Transfer SUCCESS<br>";
         }
         else {
             mysqli_rollback($conn);
-            echo "<br>Transfer FAILED<br>";
+            echo "<br>Transfer FAILURE<br>";
+            error_log("Transfer FAILURE");
         }
         echo "<hr/>";
 
